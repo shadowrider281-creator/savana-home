@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savana - Fashion from London | Autumn/Winter 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        savanaGold: '#F5B800',
+                        savanaLime: '#D9DF52',
+                        savanaBurgundy: '#5C111B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glitter-btn {
+            background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 35%, #d1d5db 50%, #ffffff 65%, #e5e7eb 100%);
+            background-size: 200% 200%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25), inset 0 0 8px rgba(255, 255, 255, 0.9);
+            animation: shimmer 3.5s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-serif-glow {
+            text-shadow: 0 2px 24px rgba(255, 255, 255, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-white text-neutral-900 font-sans antialiased selection:bg-amber-200 selection:text-black pb-20">
+
+    <!-- Top Black Announcement Bar -->
+    <div class="bg-black text-savanaGold text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase py-2 px-4 text-center flex items-center justify-center">
+        <span id="promo-banner-text" class="transition-opacity duration-300">EASY RETURNS / FREE PICK UP</span>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-neutral-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-3.5 pb-2">
+            <!-- Top Row: Wordmark, Pill Search Bar with Trending Placeholder, Account/Orders/Wishlist/Bag -->
+            <div class="flex items-center justify-between gap-4">
+                <a href="#" onclick="resetFilters()" class="text-[28px] sm:text-[32px] font-bold tracking-[-0.04em] text-black leading-none select-none flex items-center">
+                    savana
+                </a>
+
+                <div class="flex-1 max-w-md sm:max-w-lg ml-auto flex items-center gap-3">
+                    <div class="relative flex items-center w-full border border-neutral-200 hover:border-neutral-400 focus-within:border-black rounded-full bg-white pl-4 pr-1 py-1 transition-colors shadow-2xs">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Dress 🔥" 
+                            class="w-full text-xs sm:text-sm bg-transparent outline-none text-neutral-800 placeholder:text-neutral-600 pr-2"
+                            onkeyup="handleSearch(event)"
+                        />
+                        <!-- Camera / Visual Search Icon -->
+                        <button 
+                            onclick="triggerVisualSearch()" 
+                            title="Search by image"
+                            class="p-1.5 text-neutral-500 hover:text-black transition-colors rounded-full mr-1"
+                            aria-label="Visual Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+                        </button>
+                        <!-- Circular Black Search Button -->
+                        <button 
+                            onclick="executeSearch()"
+                            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black text-white flex items-center justify-center hover:bg-neutral-800 transition-colors shrink-0"
+                            aria-label="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- User Profile, Orders, Wishlist & Bag Icons -->
+                    <div class="flex items-center gap-1 sm:gap-2">
+                        <button onclick="toggleOrdersModal()" class="p-2 text-neutral-700 hover:text-black relative rounded-full hover:bg-neutral-100 transition-colors flex items-center gap-1" title="My Orders & Account">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span class="hidden lg:inline text-[11px] font-semibold">Orders</span>
+                        </button>
+                        <button onclick="toggleWishlistModal()" class="p-2 text-neutral-700 hover:text-black relative rounded-full hover:bg-neutral-100 transition-colors" title="Wishlist">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                            <span id="wishlist-badge" class="hidden absolute top-1 right-1 w-2 h-2 bg-rose-600 rounded-full"></span>
+                        </button>
+                        <button onclick="toggleCartDrawer()" class="p-2 text-neutral-700 hover:text-black relative rounded-full hover:bg-neutral-100 transition-colors" title="Shopping Bag">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                                <path d="M3 6h18"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-black text-white text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Category Navigation Bar -->
+            <nav class="mt-3 pt-1 overflow-x-auto no-scrollbar">
+                <ul id="category-nav" class="flex items-center justify-between gap-5 sm:gap-7 text-[11px] sm:text-[11.5px] font-semibold tracking-[0.06em] uppercase text-neutral-800 whitespace-nowrap pb-1.5">
+                    <li><button onclick="filterCategory('ALL')" data-cat="ALL" class="cat-link text-black border-b-2 border-black pb-1 transition-colors">ALL</button></li>
+                    <li><button onclick="filterCategory('TOPS')" data-cat="TOPS" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">TOPS</button></li>
+                    <li><button onclick="filterCategory('DRESSES')" data-cat="DRESSES" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">DRESSES</button></li>
+                    <li><button onclick="filterCategory('BOTTOMS')" data-cat="BOTTOMS" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">BOTTOMS</button></li>
+                    <li><button onclick="filterCategory('CO-ORDS & JUMPSUITS')" data-cat="CO-ORDS & JUMPSUITS" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">CO-ORDS & JUMPSUITS</button></li>
+                    <li><button onclick="filterCategory('DENIM')" data-cat="DENIM" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">DENIM</button></li>
+                    <li><button onclick="filterCategory('AUTUMN/WINTER 2026')" data-cat="AUTUMN/WINTER 2026" class="cat-link text-rose-800 hover:text-black border-b-2 border-transparent pb-1 transition-colors">AUTUMN/WINTER 2026</button></li>
+                    <li><button onclick="filterCategory('LINGERIE & LOUNGEWEAR')" data-cat="LINGERIE & LOUNGEWEAR" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">LINGERIE & LOUNGEWEAR</button></li>
+                    <li><button onclick="filterCategory('ACCESSORIES')" data-cat="ACCESSORIES" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">ACCESSORIES</button></li>
+                    <li><button onclick="filterCategory('JEWELLERY')" data-cat="JEWELLERY" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">JEWELLERY</button></li>
+                    <li><button onclick="filterCategory('BEAUTY & FRAGRANCES')" data-cat="BEAUTY & FRAGRANCES" class="cat-link hover:text-black border-b-2 border-transparent pb-1 transition-colors">BEAUTY & FRAGRANCES</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO CAROUSEL ("Hello, December from ₹290" & "All Things Merry") -->
+    <section class="relative w-full overflow-hidden select-none">
+        <!-- Left Carousel Arrow -->
+        <button onclick="prevHeroSlide()" aria-label="Previous slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-black shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <!-- Right Carousel Arrow -->
+        <button onclick="nextHeroSlide()" aria-label="Next slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-black shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <!-- SLIDE 1: "Hello, December from ₹290" (Floral Wallpaper & Brown Coat Editorial) -->
+        <div id="hero-slide-0" class="w-full bg-[#EAD8CE] transition-opacity duration-500">
+            <div class="max-w-[1440px] mx-auto min-h-[430px] sm:min-h-[520px] lg:min-h-[560px] grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-7 relative h-[380px] sm:h-[490px] lg:h-[560px] w-full overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1400&q=85" 
+                        onerror="this.src='https://placehold.co/1200x700/8A6252/FFFFFF?text=Hello+December+Editorial'"
+                        alt="Woman in belted brown winter coat against vintage floral wallpaper" 
+                        class="w-full h-full object-cover object-top"
+                    />
+                    <div class="hidden lg:block absolute inset-y-0 right-0 w-36 bg-gradient-to-r from-transparent to-[#EAD8CE]"></div>
+                </div>
+                <div class="lg:col-span-5 px-6 py-10 lg:py-0 lg:pr-14 flex flex-col items-center justify-center text-center bg-[#EAD8CE]">
+                    <p class="font-serif italic text-3xl sm:text-4xl lg:text-[44px] text-[#3B231E] leading-tight">
+                        Hello, December
+                    </p>
+                    <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#5C3D35] mt-2">
+                        from
+                    </p>
+                    <div class="font-serif text-7xl sm:text-8xl lg:text-[108px] font-bold text-[#2D1A16] leading-none tracking-tight my-1">
+                        ₹290
+                    </div>
+                    <button 
+                        onclick="scrollToForYou()"
+                        class="mt-6 bg-savanaLime hover:bg-[#cdd440] text-black font-bold text-xs sm:text-sm tracking-[0.16em] uppercase px-10 py-3 shadow-sm transition-transform hover:scale-105 cursor-pointer">
+                        SHOP NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: "All Things Merry" (Holiday Campaign) -->
+        <div id="hero-slide-1" class="hidden w-full bg-[#B5A18E] transition-opacity duration-500">
+            <div class="max-w-[1440px] mx-auto min-h-[430px] sm:min-h-[520px] lg:min-h-[560px] grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-7 relative h-[380px] sm:h-[490px] lg:h-[560px] w-full overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1400&q=85" 
+                        onerror="this.src='https://placehold.co/1200x700/6b1822/f5e6d3?text=Savana+Holiday+Editorial'"
+                        alt="Two women in festive burgundy winter knitwear in front of a Christmas tree" 
+                        class="w-full h-full object-cover object-center brightness-[0.94]"
+                    />
+                    <div class="hidden lg:block absolute inset-y-0 right-0 w-44 bg-gradient-to-r from-transparent via-[#B7A28E]/75 to-[#B7A28E]"></div>
+                </div>
+                <div class="lg:col-span-5 relative z-10 px-6 py-10 lg:py-0 lg:pr-14 flex flex-col items-center justify-center text-center bg-[#5C111B] lg:bg-transparent">
+                    <h1 class="font-serif text-white text-5xl sm:text-6xl xl:text-[72px] leading-[0.98] tracking-tight hero-serif-glow">
+                        All Things<br/>
+                        <span class="relative inline-block">
+                            Merry
+                            <svg class="w-8 h-8 text-white absolute -top-2 -right-5 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="mt-4 text-white/95 text-base sm:text-lg font-normal tracking-wide">
+                        New winter styles &amp; holiday favorites
+                    </p>
+                    <button 
+                        onclick="scrollToForYou()"
+                        class="glitter-btn mt-6 px-9 py-3 rounded-full text-neutral-900 font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase hover:scale-105 transition-transform cursor-pointer">
+                        SHOP NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL UNDER ₹990 | ONLY TODAY (Horizontal Deal Strip) -->
+    <section class="w-full bg-white">
+        <!-- Black Header Bar -->
+        <div class="bg-black text-white py-3.5 px-4 sm:px-8">
+            <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+                <div class="flex items-baseline gap-4">
+                    <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight uppercase">ALL UNDER ₹990</h2>
+                    <span class="text-xs sm:text-sm font-medium tracking-[0.14em] text-neutral-300 uppercase">ONLY TODAY</span>
+                </div>
+                <button onclick="scrollToForYou()" class="text-[11px] font-bold uppercase tracking-widest text-savanaGold hover:underline">View All &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Horizontal Scrollable Product Strip -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 relative">
+            <div id="under-990-strip" class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER (4 Lime-Green Editorial Cards) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+        <h2 class="text-center text-xl sm:text-2xl font-bold tracking-[0.06em] uppercase text-neutral-900 mb-6 sm:mb-8">
+            SPECIAL OFFER
+        </h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Card 1 -->
+            <div onclick="filterByPrice(590)" class="group cursor-pointer text-center">
+                <div class="relative aspect-[4/5] bg-savanaLime overflow-hidden flex items-center justify-between px-4 sm:px-6">
+                    <div class="z-10 text-left">
+                        <p class="text-xs sm:text-sm font-semibold text-neutral-900">All under</p>
+                        <p class="text-3xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mt-0.5">₹590</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x400/D9DF52/111111?text=Under+590'" alt="Pick Anything" class="w-1/2 h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Pick Anything</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="filterCategory('TOPS'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="relative aspect-[4/5] bg-savanaLime overflow-hidden flex items-center justify-between px-4 sm:px-6">
+                    <div class="z-10 text-left">
+                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-900">FROM</p>
+                        <p class="text-3xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mt-0.5">₹590</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x400/D9DF52/111111?text=Knitwear'" alt="Knitted Winterwear" class="w-1/2 h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Knitted Winterwear</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="filterCategory('JEWELLERY'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="relative aspect-[4/5] bg-savanaLime overflow-hidden flex items-center justify-between px-4 sm:px-6">
+                    <div class="z-10 text-left">
+                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-900">FROM</p>
+                        <p class="text-3xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mt-0.5">₹90</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x400/D9DF52/111111?text=Favorites'" alt="Your Favorites" class="w-1/2 h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Your Favorites</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="filterCategory('AUTUMN/WINTER 2026'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="relative aspect-[4/5] bg-savanaLime overflow-hidden flex items-center justify-between px-4 sm:px-6">
+                    <div class="z-10 text-left">
+                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-900">FROM</p>
+                        <p class="text-3xl sm:text-5xl font-extrabold text-neutral-900 tracking-tight mt-0.5">₹890</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x400/D9DF52/111111?text=Outerwear'" alt="Jackets & Outerwear" class="w-1/2 h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Jackets &amp; Outerwear</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER: TOP SELLER UP TO 50% OFF -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 my-6">
+        <div class="relative w-full bg-[#C7B3A3] overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center min-h-[260px] sm:min-h-[340px]">
+            <div class="md:col-span-6 h-[240px] sm:h-[340px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x400/9A8270/FFFFFF?text=Top+Seller+50%25+Off'" alt="Top Seller" class="w-full h-full object-cover object-center"/>
+            </div>
+            <div class="md:col-span-6 p-8 text-center flex flex-col items-center justify-center">
+                <span class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-neutral-900">TOP SELLER</span>
+                <div class="mt-1 flex items-baseline gap-2">
+                    <span class="text-xs sm:text-sm font-bold uppercase text-neutral-800">UP TO</span>
+                    <span class="font-serif text-5xl sm:text-7xl font-bold text-neutral-900">50%</span>
+                    <span class="text-xs sm:text-sm font-bold uppercase text-neutral-800">OFF</span>
+                </div>
+                <button onclick="scrollToForYou()" class="mt-5 bg-savanaLime hover:bg-[#cdd440] text-black font-bold text-xs tracking-[0.16em] uppercase px-9 py-2.5 cursor-pointer">
+                    SHOP NOW
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING NOW (4 Aesthetic Cards) -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 py-10">
+        <h2 class="text-center text-xl sm:text-2xl font-bold tracking-[0.06em] uppercase text-neutral-900 mb-6 sm:mb-8">
+            TRENDING NOW
+        </h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div onclick="filterCategory('AUTUMN/WINTER 2026'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x530/4A2525/FFFFFF?text=Leather+Weather'" alt="Leather Weather" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Leather Weather</p>
+            </div>
+            <div onclick="filterCategory('TOPS'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x530/F3E5E8/111111?text=Tied+In+Bows'" alt="Tied In Bows" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Tied In Bows</p>
+            </div>
+            <div onclick="filterCategory('TOPS'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x530/3B332E/FFFFFF?text=Bell+Sleeves'" alt="Bell Sleeves" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Bell Sleeves</p>
+            </div>
+            <div onclick="filterCategory('DRESSES'); scrollToForYou();" class="group cursor-pointer text-center">
+                <div class="aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x530/7F1D1D/FFFFFF?text=Merry+in+Red'" alt="Merry in Red" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <p class="mt-2.5 text-xs sm:text-sm font-semibold text-neutral-900">Merry in Red</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRESSED FOR THE HOLIDAYS BANNER -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 my-6">
+        <div class="relative w-full bg-[#3A2820] text-white overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center min-h-[260px] sm:min-h-[340px]">
+            <div class="md:col-span-6 h-[240px] sm:h-[340px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x400/2A1D17/FFFFFF?text=Dressed+For+The+Holidays'" alt="Dressed for the Holidays" class="w-full h-full object-cover object-center"/>
+            </div>
+            <div class="md:col-span-6 p-8 text-center flex flex-col items-center justify-center">
+                <h3 class="font-serif text-3xl sm:text-5xl tracking-wide uppercase leading-tight">
+                    DRESSED FOR<br/>THE HOLIDAYS
+                </h3>
+                <button onclick="filterCategory('DRESSES'); scrollToForYou();" class="mt-5 bg-savanaLime hover:bg-[#cdd440] text-black font-bold text-xs tracking-[0.16em] uppercase px-9 py-2.5 cursor-pointer">
+                    SHOP NOW
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOR YOU (Infinite / Extensive Product Grid matching Savana's main catalog) -->
+    <main id="for-you-section" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
+            <h2 id="collection-heading" class="text-xl sm:text-2xl font-bold tracking-[0.06em] uppercase text-neutral-900 mx-auto sm:mx-0">
+                FOR YOU
+            </h2>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+                <span id="product-count" class="text-xs text-neutral-500">Showing 24 styles</span>
+                <select id="sort-select" onchange="sortProducts()" class="text-xs font-medium border border-neutral-200 rounded-full px-4 py-2 bg-white text-neutral-800 outline-none focus:border-black cursor-pointer">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10">
+            <!-- Products injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 text-white pt-14 pb-24">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+                <div>
+                    <span class="text-3xl font-bold tracking-[-0.04em] text-white">savana</span>
+                    <p class="text-xs text-neutral-400 mt-3 leading-relaxed max-w-xs">
+                        Fashion from London. Bold silhouettes, cozy winter textures, and statement holiday styles designed for the modern wardrobe.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-savanaGold mb-4">Categories</h4>
+                    <ul class="space-y-2.5 text-xs text-neutral-300">
+                        <li><button onclick="filterCategory('DRESSES'); scrollToForYou();" class="hover:text-white">Party &amp; Knit Dresses</button></li>
+                        <li><button onclick="filterCategory('TOPS'); scrollToForYou();" class="hover:text-white">Faux Fur &amp; Off-Shoulder Tops</button></li>
+                        <li><button onclick="filterCategory('CO-ORDS & JUMPSUITS'); scrollToForYou();" class="hover:text-white">Co-ords &amp; Jumpsuits</button></li>
+                        <li><button onclick="filterCategory('ACCESSORIES'); scrollToForYou();" class="hover:text-white">Bags &amp; Accessories</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-savanaGold mb-4">Customer Care</h4>
+                    <ul class="space-y-2.5 text-xs text-neutral-300">
+                        <li><button onclick="showToast('Free doorstep pickup is active for your location!')" class="hover:text-white">Easy Returns / Free Pick Up</button></li>
+                        <li><button onclick="toggleOrdersModal()" class="hover:text-white">My Orders &amp; Tracking</button></li>
+                        <li><button onclick="showToast('Standard UK/India sizing chart applied.')" class="hover:text-white">Size Guide</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-savanaGold mb-4">Download App</h4>
+                    <p class="text-xs text-neutral-400 mb-3">Get extra ₹100 off on your first in-app order.</p>
+                    <button onclick="showToast('App link copied!')" class="bg-white text-black text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full hover:bg-neutral-200 transition-colors">
+                        Get Savana App
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-3">
+                <p>&copy; 2026 Savana Fashion London. All rights reserved.</p>
+                <div class="flex gap-5">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Service</span>
+                    <span>Return Policy</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM PROMO BAR ("GET 15% OFF NOW" matching the video) -->
+    <div id="bottom-coupon-bar" class="fixed bottom-0 inset-x-0 z-40 bg-black text-white border-t border-neutral-800 px-4 py-2.5 sm:py-3 shadow-2xl">
+        <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <span class="text-savanaGold font-extrabold text-sm sm:text-lg tracking-wide uppercase">GET 15% OFF NOW</span>
+                </div>
+                <p class="text-[11px] text-neutral-300 hidden sm:block">Subscribe with your email and claim your exclusive 15% OFF coupon.</p>
+            </div>
+            <form onsubmit="handleNewsletter(event)" class="flex items-center gap-2 w-full sm:w-auto max-w-md">
+                <input 
+                    type="email" 
+                    required 
+                    placeholder="Enter your email" 
+                    class="bg-white text-black text-xs px-3.5 py-2 w-full sm:w-64 outline-none placeholder:text-neutral-400"
+                />
+                <button type="submit" class="bg-savanaGold hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider px-5 py-2 shrink-0 cursor-pointer transition-colors">
+                    GET MY CODE
+                </button>
+                <button type="button" onclick="document.getElementById('bottom-coupon-bar').classList.add('hidden')" class="text-neutral-400 hover:text-white px-1.5 text-sm" title="Close banner">✕</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Bottom-Right Chat/Support Badge & Scroll-To-Top Button -->
+    <div class="fixed bottom-20 right-4 z-30 flex flex-col items-center gap-2.5">
+        <button 
+            onclick="toggleSupportWidget()"
+            title="Savana Style Assistant"
+            class="w-10 h-10 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+            aria-label="Style Assistant">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4v16"/>
+                <path d="M7 12c1.5-2 4.5-2.5 6.5-1 1.5 1.1 2 3 2 5v4"/>
+                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
+        <button 
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Back to top"
+            class="w-10 h-10 rounded-full bg-white border border-neutral-200 text-neutral-800 shadow-md flex items-center justify-center hover:bg-neutral-100 transition-transform hover:scale-105 cursor-pointer"
+            aria-label="Scroll to top">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+    </div>
+
+    <!-- SHOPPING BAG DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
+                    <h3 class="text-base font-bold tracking-tight">Shopping Bag (<span id="drawer-cart-count">0</span>)</h3>
+                    <button onclick="toggleCartDrawer()" class="p-1.5 rounded-full hover:bg-neutral-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+                <div id="cart-items-container" class="mt-4 space-y-4 max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+            <div class="pt-4 border-t border-neutral-100">
+                <div class="flex items-center justify-between text-sm font-semibold mb-4">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <button onclick="checkoutDemo()" class="w-full py-3.5 rounded-full bg-black text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-neutral-800 transition-colors">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY ORDERS DRAWER -->
+    <div id="orders-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleOrdersModal()" class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between p-6">
+            <div class="flex-1 overflow-hidden flex flex-col">
+                <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
+                    <div>
+                        <h3 class="text-base font-bold tracking-tight">My Orders</h3>
+                        <p class="text-[11px] text-neutral-400">Easy Returns &amp; Free Doorstep Pick Up</p>
+                    </div>
+                    <button onclick="toggleOrdersModal()" class="p-1.5 rounded-full hover:bg-neutral-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+                <div id="orders-list-container" class="mt-4 space-y-4 overflow-y-auto pr-1 flex-1"></div>
+            </div>
+            <div class="pt-4 border-t border-neutral-100">
+                <button onclick="toggleOrdersModal(); scrollToForYou();" class="w-full py-3 rounded-full bg-black text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-neutral-800 transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISUAL SEARCH MODAL -->
+    <div id="visual-search-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeVisualSearch()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center">
+            <button onclick="closeVisualSearch()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-neutral-100">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <h3 class="text-lg font-serif font-semibold">Savana Visual Search</h3>
+            <p class="text-xs text-neutral-500 mt-1">Snap or select an outfit inspiration to find matching styles.</p>
+            <div class="mt-5 border-2 border-dashed border-neutral-200 rounded-2xl p-6 hover:border-black transition-colors cursor-pointer" onclick="simulateImageMatch()">
+                <p class="text-xs font-semibold text-neutral-800">Click to test with "December Velvet &amp; Knit Look"</p>
+                <p class="text-[11px] text-neutral-400 mt-1">Instant AI style matching</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STYLE ASSISTANT POPUP -->
+    <div id="support-widget" class="fixed bottom-36 right-4 z-40 hidden w-80 bg-white rounded-2xl shadow-2xl border border-neutral-100 overflow-hidden">
+        <div class="bg-[#4F46E5] text-white px-4 py-3 flex items-center justify-between">
+            <div>
+                <h4 class="text-xs font-bold tracking-wide">Savana Style Concierge</h4>
+                <p class="text-[10px] text-indigo-100">Online • December Edit 2026</p>
+            </div>
+            <button onclick="toggleSupportWidget()" class="text-white/80 hover:text-white text-sm font-bold">✕</button>
+        </div>
+        <div class="p-4 text-xs space-y-3 bg-neutral-50">
+            <div class="bg-white p-3 rounded-xl rounded-tl-none shadow-2xs text-neutral-700">
+                Hey! Looking for styles under ₹990 or our "Hello, December" knitwear edit?
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="filterByPrice(990); toggleSupportWidget();" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-2.5 py-1.5 rounded-full font-medium">All Under ₹990</button>
+                <button onclick="toggleOrdersModal(); toggleSupportWidget();" class="bg-white border border-neutral-200 text-neutral-700 hover:border-black px-2.5 py-1.5 rounded-full font-medium">Track My Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+        <div id="toast-message" class="bg-black text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-xl"></div>
+    </div>
+
+    <script>
+        // --- EXPANDED SAVANA CATALOG (₹ INR Pricing, Original Prices, Discounts, Swatches, Badges) ---
+        const products = [
+            {
+                id: 1,
+                name: "Decorative Zipper Hood Knit Co-ord",
+                category: "CO-ORDS & JUMPSUITS",
+                price: 952,
+                originalPrice: 1190,
+                discount: "20%OFF",
+                getItFor: 902,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#C5B8A5", "#292524"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/E5DFD7/111111?text=Zipper+Knit+Coord"
+            },
+            {
+                id: 2,
+                name: "Charcoal Zip-Up Collar Knit Cardigan",
+                category: "TOPS",
+                price: 952,
+                originalPrice: 1190,
+                discount: "20%OFF",
+                getItFor: 890,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#374151", "#111827"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/374151/FFFFFF?text=Charcoal+Cardigan"
+            },
+            {
+                id: 3,
+                name: "Chocolate Floral Appliqué Co-ord Set",
+                category: "CO-ORDS & JUMPSUITS",
+                price: 967,
+                originalPrice: 1290,
+                discount: "25%OFF",
+                getItFor: 899,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#4A2C2A", "#1F2937"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1550614000-4895a10e1bfd?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/4A2C2A/FFFFFF?text=Chocolate+Coord"
+            },
+            {
+                id: 4,
+                name: "Crimson Ribbed Sweater & Pleated Skirt",
+                category: "DRESSES",
+                price: 833,
+                originalPrice: 1190,
+                discount: "30%OFF",
+                getItFor: 790,
+                badge: "Fast delivery",
+                subBadge: "New-in",
+                swatches: ["#7F1D1D", "#111111"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/7F1D1D/FFFFFF?text=Crimson+Sweater"
+            },
+            {
+                id: 5,
+                name: "Drawstring Contrast Wide-Leg Joggers",
+                category: "BOTTOMS",
+                price: 892,
+                originalPrice: 1190,
+                discount: "25%OFF",
+                getItFor: 840,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#E5E7EB", "#1F2937"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/E5E7EB/111111?text=Wide+Leg+Joggers"
+            },
+            {
+                id: 6,
+                name: "Scallop Edge V-Neck Dropped Shoulder Sweater",
+                category: "TOPS",
+                price: 1290,
+                originalPrice: null,
+                discount: null,
+                getItFor: 1190,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#111111", "#F59E0B", "#BE123C", "#047857"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/292524/FFFFFF?text=Scallop+Sweater"
+            },
+            {
+                id: 7,
+                name: "Hooded Co-ord Set",
+                category: "CO-ORDS & JUMPSUITS",
+                price: 1611,
+                originalPrice: 1790,
+                discount: "10%OFF",
+                getItFor: 1511,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#9CA3AF", "#374151", "#1E3A8A"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/9CA3AF/111111?text=Hooded+Coord+Set"
+            },
+            {
+                id: 8,
+                name: "Smocked A-Line Dress",
+                category: "DRESSES",
+                price: 1590,
+                originalPrice: null,
+                discount: null,
+                getItFor: 1490,
+                badge: "Fast delivery",
+                subBadge: "New-in",
+                swatches: ["#7F1D1D", "#111111"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/7F1D1D/FFFFFF?text=Smocked+A-Line+Dress"
+            },
+            {
+                id: 9,
+                name: "Glasses Sets (4-Pack Tortoise & Black)",
+                category: "ACCESSORIES",
+                price: 413,
+                originalPrice: 590,
+                discount: "30%OFF",
+                getItFor: 380,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#111111", "#78350F"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/D6C5B3/111111?text=Glasses+Sets"
+            },
+            {
+                id: 10,
+                name: "Heart Shawls",
+                category: "ACCESSORIES",
+                price: 1190,
+                originalPrice: null,
+                discount: null,
+                getItFor: 1090,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#991B1B", "#111111"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/991B1B/FFFFFF?text=Heart+Shawls"
+            },
+            {
+                id: 11,
+                name: "Textured Fabric Pearl Button Puff Sleeve Cardigan",
+                category: "TOPS",
+                price: 841,
+                originalPrice: 990,
+                discount: "15%OFF",
+                getItFor: 790,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#FAF5EF", "#FBCFE8", "#111111"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/FAF5EF/111111?text=Pearl+Button+Top"
+            },
+            {
+                id: 12,
+                name: "Sheer Cocktail Dress",
+                category: "DRESSES",
+                price: 1490,
+                originalPrice: null,
+                discount: null,
+                getItFor: 1390,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#F3E8D2", "#111111"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/F3E8D2/111111?text=Sheer+Cocktail+Dress"
+            },
+            {
+                id: 13,
+                name: "Button Co-ord Set",
+                category: "CO-ORDS & JUMPSUITS",
+                price: 1701,
+                originalPrice: 1890,
+                discount: "10%OFF",
+                getItFor: 1601,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#B8A38F", "#292524"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/B8A38F/111111?text=Button+Coord+Set"
+            },
+            {
+                id: 14,
+                name: "Faux Leather Jacket",
+                category: "AUTUMN/WINTER 2026",
+                price: 1946,
+                originalPrice: 2290,
+                discount: "15%OFF",
+                getItFor: 1846,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#111111", "#5C2C1D"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/111111/FFFFFF?text=Faux+Leather+Jacket"
+            },
+            {
+                id: 15,
+                name: "Pearl Ring Set (8-Piece Gold)",
+                category: "JEWELLERY",
+                price: 273,
+                originalPrice: 390,
+                discount: "30%OFF",
+                getItFor: 250,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#D97706"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/FDE68A/111111?text=Pearl+Ring+Set"
+            },
+            {
+                id: 16,
+                name: "Artificial Nails (French Pearl Press-On)",
+                category: "BEAUTY & FRAGRANCES",
+                price: 390,
+                originalPrice: null,
+                discount: null,
+                getItFor: 350,
+                badge: "Fast delivery",
+                subBadge: "New-in",
+                swatches: ["#FCE7F3", "#FFF1F2"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/FCE7F3/111111?text=Artificial+Nails"
+            },
+            {
+                id: 17,
+                name: "High Waist Straight Leg Jeans",
+                category: "DENIM",
+                price: 1341,
+                originalPrice: 1490,
+                discount: "10%OFF",
+                getItFor: 1241,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#4B6584", "#1E293B"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/4B6584/FFFFFF?text=Straight+Leg+Jeans"
+            },
+            {
+                id: 18,
+                name: "Pearled Bikini Set",
+                category: "LINGERIE & LOUNGEWEAR",
+                price: 712,
+                originalPrice: 890,
+                discount: "20%OFF",
+                getItFor: 670,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#111111", "#FFFFFF"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/111111/FFFFFF?text=Pearled+Bikini+Set"
+            },
+            {
+                id: 19,
+                name: "Bow Saddle Shoulder Bag",
+                category: "ACCESSORIES",
+                price: 792,
+                originalPrice: 990,
+                discount: "20%OFF",
+                getItFor: 740,
+                badge: "Fast delivery",
+                subBadge: "Best selling",
+                swatches: ["#5C2C1D", "#111111", "#F5F5F4"],
+                under990: true,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/5C2C1D/FFFFFF?text=Bow+Saddle+Bag"
+            },
+            {
+                id: 20,
+                name: "Vintage Wash Corset-Seam Denim Midi",
+                category: "DENIM",
+                price: 1251,
+                originalPrice: 1390,
+                discount: "10%OFF",
+                getItFor: 1151,
+                badge: "Fast delivery",
+                subBadge: "New-in",
+                swatches: ["#3B4D61", "#1F2937"],
+                under990: false,
+                image: "https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x800/3B4D61/FFFFFF?text=Denim+Midi"
+            }
+        ];
+
+        let currentCategory = 'ALL';
+        let currentMaxPrice = null;
+        let currentSearch = '';
+        let currentSort = 'featured';
+        let currentHeroSlide = 0;
+        let cart = [];
+        let wishlist = new Set();
+        // Random date in July for the previous order
+        const randomJulyDay = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
+        let orders = [
+            {
+                id: "SAV-74918",
+                date: `${randomJulyDay} Jul 2026`,
+                status: "Delivered",
+                total: 813,
+                deliveryAddress: "••••••••••••, •••••••• (Hidden)",
+                items: [
+                    {
+                        name: "Spider Printed Unisex Cotton Sweatshirt Hoodie Sweatshirt - Spider Hoodie",
+                        description: "Off-white fleece pullover hoodie with pink gothic 'SCREAM' & spider web graphic print, spacious front kangaroo pocket.",
+                        size: "M",
+                        qty: 1,
+                        price: 813,
+                        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80",
+                        fallback: "https://placehold.co/200x240/F5F3EF/111111?text=Spider+Hoodie"
+                    }
+                ]
+            }
+        ];
+
+        // Rotating Search Placeholders matching video ("Dress 🔥", "Bro 🔥", "Tops 🔥")
+        const searchPlaceholders = ["Dress 🔥", "Tops 🔥", "Co-ords 🔥", "Winter Knitwear 🔥"];
+        let phIdx = 0;
+        setInterval(() => {
+            const input = document.getElementById('search-input');
+            if (input && document.activeElement !== input) {
+                phIdx = (phIdx + 1) % searchPlaceholders.length;
+                input.placeholder = searchPlaceholders[phIdx];
+            }
+        }, 2800);
+
+        // Hero Carousel Controls
+        function showHeroSlide(index) {
+            currentHeroSlide = (index + 2) % 2;
+            document.getElementById('hero-slide-0').classList.toggle('hidden', currentHeroSlide !== 0);
+            document.getElementById('hero-slide-1').classList.toggle('hidden', currentHeroSlide !== 1);
+        }
+        function nextHeroSlide() { showHeroSlide(currentHeroSlide + 1); }
+        function prevHeroSlide() { showHeroSlide(currentHeroSlide - 1); }
+
+        // Render "ALL UNDER ₹990" Horizontal Deal Strip
+        function renderUnder990Strip() {
+            const strip = document.getElementById('under-990-strip');
+            const deals = products.filter(p => p.under990);
+            strip.innerHTML = deals.map(item => `
+                <div class="w-44 sm:w-56 shrink-0 group cursor-pointer" onclick="addToCart(${item.id})">
+                    <div class="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
+                        <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                        <button class="absolute bottom-2.5 inset-x-2.5 py-2 bg-black/85 text-white text-[10px] font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            + Quick Add
+                        </button>
+                    </div>
+                    <div class="mt-2 flex items-center gap-1.5 text-xs">
+                        <span class="font-extrabold text-black">₹${item.price.toLocaleString('en-IN')}</span>
+                        ${item.originalPrice ? `<span class="text-neutral-400 line-through text-[11px]">${item.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+                        ${item.discount ? `<span class="text-rose-600 font-bold text-[11px]">${item.discount}</span>` : ''}
+                    </div>
+                </div>
+            `).join('') + `
+                <div onclick="filterByPrice(990)" class="w-44 sm:w-56 shrink-0 aspect-[3/4] bg-neutral-50 border border-neutral-200 flex items-center justify-center cursor-pointer hover:bg-neutral-100 transition-colors">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-black">VIEW MORE</span>
+                </div>
+            `;
+        }
+
+        // Render Main "FOR YOU" 4-Column Product Grid
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            let filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'ALL' || 
+                                   p.category === currentCategory || 
+                                   (currentCategory === 'AUTUMN/WINTER 2026' && (p.price >= 1200 || p.category === 'AUTUMN/WINTER 2026'));
+                const matchesPrice = currentMaxPrice === null || p.price <= currentMaxPrice;
+                const matchesSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                      p.category.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesCat && matchesPrice && matchesSearch;
+            });
+
+            if (currentSort === 'low-high') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'high-low') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            document.getElementById('product-count').textContent = `Showing ${filtered.length} style${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center">
+                        <p class="text-neutral-500 text-sm">No styles matched your filter.</p>
+                        <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-black text-white text-xs font-semibold uppercase tracking-wider">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const isWished = wishlist.has(product.id);
+                return `
+                    <div class="group flex flex-col">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100">
+                            <img 
+                                src="${product.image}" 
+                                onerror="this.src='${product.fallback}'"
+                                alt="${product.name}"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <!-- Top-Right Wishlist Heart -->
+                            <button 
+                                onclick="toggleWishlist(${product.id})"
+                                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/85 backdrop-blur-xs flex items-center justify-center text-neutral-800 hover:scale-110 transition-transform shadow-2xs"
+                                aria-label="Save to wishlist">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ${isWished ? 'fill-rose-600 text-rose-600' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                </svg>
+                            </button>
+                            <!-- Quick Add Button -->
+                            <button 
+                                onclick="addToCart(${product.id})"
+                                class="absolute bottom-2.5 inset-x-2.5 py-2.5 bg-black/90 hover:bg-black text-white text-[11px] font-semibold uppercase tracking-[0.12em] opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 cursor-pointer">
+                                + Add to Bag
+                            </button>
+                        </div>
+
+                        <!-- Card Metadata matching Savana's exact typography -->
+                        <div class="mt-2 space-y-1">
+                            <div class="flex items-center gap-1 text-[11px] text-neutral-500">
+                                <span>✦</span>
+                                <span>${product.badge}</span>
+                            </div>
+                            <h3 class="text-xs sm:text-[13px] font-normal text-neutral-800 truncate">${product.name}</h3>
+                            <div class="flex items-center gap-1.5 text-xs sm:text-sm">
+                                <span class="font-extrabold text-black">₹${product.price.toLocaleString('en-IN')}</span>
+                                ${product.originalPrice ? `<span class="text-neutral-400 line-through text-xs">${product.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+                                ${product.discount ? `<span class="text-rose-600 font-bold text-xs">${product.discount}</span>` : ''}
+                            </div>
+                            <p class="text-[11px] font-semibold text-emerald-700">
+                                Get it for ₹${product.getItFor.toLocaleString('en-IN')}
+                            </p>
+                            <div class="flex items-center justify-between pt-0.5">
+                                <div class="flex items-center gap-1.5">
+                                    ${product.swatches.map(hex => `<span class="w-3.5 h-3.5 rounded-full border border-neutral-300 inline-block" style="background-color: ${hex};"></span>`).join('')}
+                                </div>
+                                ${product.subBadge ? `<span class="text-[10px] font-semibold text-neutral-500 bg-neutral-100 px-2 py-0.5">${product.subBadge}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Category & Price Filtering
+        function filterCategory(category) {
+            currentCategory = category;
+            currentMaxPrice = null;
+            document.getElementById('collection-heading').textContent = category === 'ALL' ? 'FOR YOU' : category;
+            
+            document.querySelectorAll('.cat-link').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('border-black', 'text-black');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-black');
+                    btn.classList.add('border-transparent');
+                }
+            });
+            renderProducts();
+        }
+
+        function filterByPrice(maxPrice) {
+            currentCategory = 'ALL';
+            currentMaxPrice = maxPrice;
+            document.getElementById('collection-heading').textContent = `ALL UNDER ₹${maxPrice}`;
+            renderProducts();
+            scrollToForYou();
+        }
+
+        function resetFilters() {
+            currentCategory = 'ALL';
+            currentMaxPrice = null;
+            currentSearch = '';
+            document.getElementById('search-input').value = '';
+            filterCategory('ALL');
+        }
+
+        function handleSearch(e) {
+            currentSearch = e.target.value;
+            renderProducts();
+            if (e.key === 'Enter') scrollToForYou();
+        }
+
+        function executeSearch() {
+            currentSearch = document.getElementById('search-input').value;
+            renderProducts();
+            scrollToForYou();
+        }
+
+        function sortProducts() {
+            currentSort = document.getElementById('sort-select').value;
+            renderProducts();
+        }
+
+        function scrollToForYou() {
+            document.getElementById('for-you-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${product.name}" to your bag`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('drawer-cart-count').textContent = totalItems;
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-neutral-400 text-center py-12">Your Savana shopping bag is currently empty.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3.5 bg-neutral-50 p-3 rounded-2xl">
+                    <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-14 h-18 object-cover rounded-xl" />
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-semibold text-neutral-900 truncate">${item.name}</h4>
+                        <p class="text-[11px] text-neutral-500 mt-0.5">Qty: ${item.qty} × ₹${item.price.toLocaleString('en-IN')}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-xs text-neutral-400 hover:text-rose-600 p-1">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function checkoutDemo() {
+            if (cart.length === 0) {
+                showToast('Add a style to your bag first!');
+                return;
+            }
+            const orderTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const newOrder = {
+                id: `SAV-${Math.floor(10000 + Math.random() * 90000)}`,
+                date: "Today",
+                status: "Confirmed • Fast Delivery",
+                total: orderTotal,
+                deliveryAddress: "••••••••••••, •••••••• (Hidden)",
+                items: cart.map(item => ({
+                    name: item.name,
+                    description: item.category,
+                    size: "M",
+                    qty: item.qty,
+                    price: item.price,
+                    image: item.image,
+                    fallback: item.fallback
+                }))
+            };
+            orders.unshift(newOrder);
+            renderOrders();
+
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer();
+            showToast(`Order ${newOrder.id} placed! View it in My Orders.`);
+        }
+
+        // Orders Drawer
+        function toggleOrdersModal() {
+            renderOrders();
+            document.getElementById('orders-drawer').classList.toggle('hidden');
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orders-list-container');
+            if (orders.length === 0) {
+                container.innerHTML = `<p class="text-xs text-neutral-400 text-center py-12">You have no orders yet.</p>`;
+                return;
+            }
+            container.innerHTML = orders.map(order => `
+                <div class="border border-neutral-200 rounded-2xl p-4 bg-neutral-50/60 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-neutral-900">Order #${order.id}</span>
+                            <p class="text-[11px] text-neutral-400">Ordered on: ${order.date}</p>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                            ${order.status}
+                        </span>
+                    </div>
+                    <div class="border-t border-neutral-200/70 pt-2.5 space-y-2.5">
+                        ${order.items.map(i => `
+                            <div class="flex items-start gap-3">
+                                ${i.image ? `<img src="${i.image}" onerror="this.src='${i.fallback || ''}'" alt="${i.name}" class="w-14 h-16 object-cover rounded-xl border border-neutral-200 shrink-0 bg-white" />` : ''}
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between gap-2 text-xs text-neutral-900 font-semibold">
+                                        <span class="line-clamp-2">${i.name}</span>
+                                        <span class="font-bold shrink-0">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+                                    </div>
+                                    ${i.description ? `<p class="text-[10.5px] text-neutral-500 mt-0.5 line-clamp-2">${i.description}</p>` : ''}
+                                    <div class="flex items-center gap-2 mt-1 text-[11px] text-neutral-600 font-medium">
+                                        <span class="bg-white border border-neutral-200 px-2 py-0.5 rounded-md">Size: ${i.size || 'M'}</span>
+                                        <span>Qty: ${i.qty}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-white border border-neutral-200/80 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] text-neutral-500">
+                        <span class="flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Delivery Address: <span class="font-mono tracking-wider text-neutral-700">••••••••••••</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Hidden</span>
+                    </div>
+                    <div class="border-t border-neutral-200/70 pt-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-neutral-900">Total Paid: ₹${order.total.toLocaleString('en-IN')}</span>
+                        <button onclick="showToast('Return window closed for July order #${order.id}')" class="text-[11px] font-semibold underline text-neutral-600 hover:text-black">
+                            View Invoice
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Wishlist
+        function toggleWishlist(productId) {
+            if (wishlist.has(productId)) {
+                wishlist.delete(productId);
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.add(productId);
+                showToast('Saved to wishlist');
+            }
+            document.getElementById('wishlist-badge').classList.toggle('hidden', wishlist.size === 0);
+            renderProducts();
+        }
+
+        function toggleWishlistModal() {
+            showToast(`You have ${wishlist.size} saved item${wishlist.size === 1 ? '' : 's'} in your wishlist.`);
+        }
+
+        // Visual Search
+        function triggerVisualSearch() {
+            const modal = document.getElementById('visual-search-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVisualSearch() {
+            const modal = document.getElementById('visual-search-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function simulateImageMatch() {
+            closeVisualSearch();
+            filterCategory('CO-ORDS & JUMPSUITS');
+            scrollToForYou();
+            showToast('Matched 3 styles from the December Knit & Velvet Edit!');
+        }
+
+        function toggleSupportWidget() {
+            document.getElementById('support-widget').classList.toggle('hidden');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Coupon unlocked! Use code SAVANA15 for 15% OFF at checkout.');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 3000);
+        }
+
+        // Initialize Page
+        renderUnder990Strip();
+        renderProducts();
+        updateCartUI();
+        renderOrders();
+    </script>
+</body>
+</html>
